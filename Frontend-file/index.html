@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Social App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="profile-card">
+            <div class="profile-header-bg"></div>
+            <div class="profile-info">
+            <img src="1760442337121.jpg" alt="User Avatar" class="profile-avatar" id="user-avatar">
+            <div class="profile-meta">
+            <h2 id="profile-name">Abbas Ali</h2>
+            <p id="profile-bio">Digital Content Creator & Developer | Building clean web apps</p>
+            </div>
+            <div class="profile-actions">
+            <button id="follow-btn" class="btn btn-primary">Follow</button>
+            <div class="stats">
+            <span id="follower-count"><strong>1,240</strong> Followers</span>
+            </div>
+            </div>
+            </div>
+        </header>
+
+        <section class="create-post-card">
+            <h3>Create a post</h3>
+            <form id="post-form">
+            <textarea id="post-input" placeholder="What's on your mind today?" required rows="3"></textarea>
+            <div class="form-actions">
+            <button type="submit" class="btn btn-submit">Publish Post</button>
+            </div>
+            </form>
+        </section>
+
+        <main class="feed-container">
+            <h3>Recent Activity</h3>
+            <div id="feed-posts">
+        <article class="post">
+            <div class="post-header">
+            <img src="1760442337121.jpg" alt="Avatar" class="avatar-sm">
+            <div class="post-user-details">
+            <h4>Abbas Ali</h4>
+            <span class="post-time">Just now</span>
+            </div>
+            </div>
+            <div class="post-content">
+            <p>Welcome to my mini social media network!</p>
+            </div>
+            <div class="post-actions">
+            <button class="action-btn like-btn"><span class="like-count">0</span> Likes</button>
+            </div>
+            <div class="comments-section">
+            <div class="comments-list"></div>
+        <form class="comment-form">
+            <input type="text" placeholder="Write a comment..." required>
+            <button type="submit" class="btn-sm">Reply</button>
+        </form>
+            </div>
+        </article>
+            </div>
+        </main>
+           </div>
+    <script src="script.js"></script>
+</body>
+</html>

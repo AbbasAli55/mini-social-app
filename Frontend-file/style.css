@@ -1,0 +1,332 @@
+:root {
+    /* Theme colors and shared UI values for the whole app. */
+    --bg-main: #0f1115;
+    --bg-card: #181a20;
+    --bg-input: #222630;
+    --text-main: #f3f4f6;
+    --text-muted: #9ca3af;
+    --accent: #3b82f6;
+    --accent-hover: #2563eb;
+    --heart-color: #ef4444;
+    --border-radius: 12px;
+    --transition: all 0.25s ease;
+}
+
+/* Reset default browser spacing so layout is predictable. */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Base page styles for the dark app background. */
+body {
+    min-height: 100vh;
+    padding: 24px 12px;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+}
+
+/* Keep form controls using the same font as the page. */
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+/* Centers the app and stacks the main sections vertically. */
+.app-container {
+    display: flex;
+    max-width: 700px;
+    margin: 0 auto;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* Shared card styling for profile, composer, and posts. */
+.profile-card,
+.create-post-card,
+.post {
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: var(--border-radius);
+    background-color: var(--bg-card);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Blue banner shown behind the circular profile image. */
+.profile-header-bg {
+    height: 100px;
+    background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+}
+
+/* Profile content is centered and overlaps the banner. */
+.profile-info {
+    position: relative;
+    display: flex;
+    margin-top: -50px;
+    padding: 0 24px 24px;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+/* Circular user image shown in the profile card. */
+.profile-avatar {
+    width: 100px;
+    height: 100px;
+    border: 4px solid var(--bg-card);
+    border-radius: 50%;
+    background-color: #333;
+    object-fit: cover;
+}
+
+.profile-meta h2 {
+    margin-top: 12px;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.profile-meta p {
+    max-width: 500px;
+    margin: 4px auto 16px;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.profile-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.stats {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+/* Shared button base style. */
+.btn {
+    padding: 10px 24px;
+    border: 0;
+    border-radius: 999px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.btn-primary {
+    background-color: var(--accent);
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-hover);
+}
+
+.btn-following {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background-color: var(--bg-input);
+    color: var(--text-main);
+}
+
+/* Post composer card spacing. */
+.create-post-card {
+    padding: 20px;
+}
+
+.create-post-card h3,
+.feed-container h3 {
+    margin-bottom: 12px;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+/* Text fields used by posts and comments. */
+textarea,
+.comment-form input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    outline: none;
+    background-color: var(--bg-input);
+    color: var(--text-main);
+    resize: none;
+    transition: var(--transition);
+}
+
+textarea:focus,
+.comment-form input:focus {
+    border-color: var(--accent);
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 12px;
+}
+
+.btn-submit {
+    background-color: var(--text-main);
+    color: var(--bg-main);
+}
+
+.btn-submit:hover {
+    opacity: 0.9;
+}
+
+/* Activity feed layout. */
+.feed-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Individual post card layout. */
+.post {
+    display: flex;
+    padding: 20px;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* Top row of each post with avatar and author details. */
+.post-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avatar-sm {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.post-user-details h4 {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.post-time {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+.post-content {
+    font-size: 1.05rem;
+    word-break: break-word;
+}
+
+.post-actions {
+    padding: 8px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Like button styling and active state. */
+.action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 0;
+    background: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.action-btn:hover,
+.action-btn.liked {
+    color: var(--heart-color);
+}
+
+.action-btn.liked {
+    font-weight: 700;
+}
+
+/* Comment list and comment form layout. */
+.comments-section,
+.comments-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.comments-section {
+    gap: 10px;
+}
+
+.comments-list {
+    gap: 8px;
+}
+
+.comment-item {
+    padding: 10px 14px;
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.02);
+    font-size: 0.92rem;
+}
+
+.comment-item strong {
+    margin-right: 6px;
+    color: var(--accent);
+}
+
+.comment-form {
+    display: flex;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+.comment-form input {
+    padding: 8px 12px;
+    border-radius: 999px;
+}
+
+.btn-sm {
+    padding: 0 16px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 999px;
+    background-color: var(--bg-input);
+    color: var(--text-main);
+    cursor: pointer;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.btn-sm:hover {
+    border-color: var(--accent);
+    background-color: var(--accent);
+}
+
+/* Small-screen adjustments for phones. */
+@media (max-width: 600px) {
+    body {
+        padding: 12px 6px;
+    }
+
+    .profile-info {
+        padding: 0 16px 16px;
+    }
+
+    .profile-actions {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .comment-form {
+        flex-direction: column;
+    }
+
+    .btn-sm {
+        min-height: 40px;
+    }
+}

@@ -1,0 +1,27 @@
+Project file map for the mini social media app.
+
+mini-social-app/
+|-- Frontend-file/
+|   |-- index.html
+|   |-- style.css
+|   |-- script.js
+|   `-- 1760442337121.jpg
+|-- backend file/
+|   |-- server.js
+|   |-- database.sql
+|   `-- 1760442337121.jpg
+|-- package.json
+|-- package-lock.json
+|-- file-map.txt
+`-- node_modules/
+
+Run links:
+- Website: http://localhost/social%20media/Frontend-file/index.html
+- API server: http://localhost:5000
+
+Run command:
+  npm.cmd start
+
+Database:
+- Name: mini_social_app
+- Import file: backend file/database.sql
